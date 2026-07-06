@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORPH — Personal AI Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>MORPH</h1>
+        <span class="tagline">Mohith's Omni-purpose Reasoning &amp; Personal Helper</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="statusBadges" class="badges"></span>
+      <button id="ttsToggle" class="icon-btn" title="Toggle voice output">🔈</button>
+      <button id="panicBtn" title="Immediately stop all operations">🛑 PANIC</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="chatPanel">
+      <div id="messages"></div>
+
+      <div id="attachPreview"></div>
+
+      <div id="composer">
+        <label class="icon-btn" title="Attach image or document">
+          📎<input type="file" id="fileInput" hidden
+                 accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.docx,.txt,.md,.csv,.json" />
+        </label>
+        <button id="micBtn" class="icon-btn" title="Voice input">🎤</button>
+        <textarea id="input" rows="1"
+          placeholder="Ask MORPH anything… (it can search the web, read your docs, and control this PC in Safe Mode)"></textarea>
+        <button id="sendBtn" title="Send">➤</button>
+      </div>
+      <div id="micStatus" hidden><span class="pulse"></span> Listening…</div>
+    </section>
+
+    <aside id="activityPanel">
+      <h2>ACTIVITY FEED <span class="live-dot"></span></h2>
+      <div id="activityFeed"></div>
+      <div class="legend">
+        <span class="lg low">low</span>
+        <span class="lg medium">medium</span>
+        <span class="lg high">high</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Session lock overlay -->
+  <div id="lockOverlay" hidden>
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2>MORPH is locked</h2>
+      <p>Locked after 30 minutes of inactivity.<br/>Type your name to unlock computer control.</p>
+      <input id="unlockName" placeholder="Your name" autocomplete="off" />
+      <button id="unlockBtn">Unlock</button>
+      <p id="unlockError" class="error" hidden>That name doesn't match.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
